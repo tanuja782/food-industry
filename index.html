@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASTY BITES | Food Delivery</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#fff;color:#111}
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #eee;padding:15px 20px}
+  .top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto}
+  .logo{font-size:30px;font-weight:900;cursor:pointer}
+  .logo span{color:#ff5722}
+  .cart-btn{background:#111;color:#fff;padding:10px 18px;border:none;border-radius:25px;cursor:pointer;font-weight:700}
+  .menu{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:15px;background:#111;position:sticky;top:61px;z-index:19}
+  .menu button{padding:12px 24px;border:none;border-radius:25px;cursor:pointer;font-weight:700;font-size:15px;background:#333;color:#fff}
+  .menu button.active{background:#ff5722}
+  .menu button:hover{background:#ff5722;transform:scale(1.05)}
+  .page{display:none;max-width:1100px;margin:auto;padding:20px}
+  .page.active{display:block}
+  .hero{display:flex;align-items:center;gap:25px;background:#fff3e0;padding:25px;border-radius:20px}
+  .hero h1{font-size:44px;line-height:1.05}
+  .hero h1 span{color:#ff5722}
+  .hero p{margin:12px 0;color:#555}
+  .hero img{width:45%;border-radius:20px;height:320px;object-fit:cover;cursor:pointer}
+  .btn{background:#111;color:#fff;padding:12px 24px;border:none;border-radius:25px;cursor:pointer;font-weight:700;margin:5px}
+  .btn:hover{background:#ff5722}
+  h2{font-size:28px;text-align:center;margin:25px 0 8px;cursor:pointer}
+  p.sub{text-align:center;color:#777;margin-bottom:20px}
+  .products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+  @media(min-width:700px){.products{grid-template-columns:repeat(3,1fr)}}
+  .card{border:1px solid #eee;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:15px;background:#fff;cursor:pointer}
+  .card:hover{box-shadow:0 5px 20px rgba(0,0,0,0.15);transform:translateY(-3px)}
+  .card img{width:100%;height:220px;object-fit:cover;background:#f0f0f0;display:block}
+  .card h3{margin:10px 5px;font-size:17px}
+  .price{color:#ff5722;font-weight:800;font-size:18px}
+  .price s{color:#999;font-size:13px}
+  .veg{color:green;font-weight:700;font-size:13px}
+  .nonveg{color:#d32f2f;font-weight:700;font-size:13px}
+  .card button{margin-top:10px;background:#111;color:#fff;border:none;padding:10px 18px;border-radius:20px;cursor:pointer}
+  .card button:hover{background:#ff5722}
+  .banner{border-radius:20px;overflow:hidden;position:relative;height:300px;margin:15px 0;cursor:pointer}
+  .banner img{width:100%;height:100%;object-fit:cover}
+  .banner div{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.85));color:#fff;padding:22px}
+  .banner h3{font-size:28px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  .box{padding:25px;border-radius:15px;text-align:center;cursor:pointer}
+  .box:hover{transform:scale(1.02)}
+  .contact-box{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#111;border-radius:20px;overflow:hidden;color:#fff}
+  .contact-left{padding:28px;background:linear-gradient(135deg,#ff5722,#ff9800)}
+  .contact-left div{background:rgba(255,255,255,0.25);padding:12px;border-radius:10px;margin-top:10px;cursor:pointer}
+  .contact-form{padding:25px;background:#fff;color:#111}
+  .contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;outline:none}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .contact-form button{width:100%;background:#ff5722;color:#fff;border:none;padding:14px;border-radius:10px;font-weight:800;cursor:pointer}
+  .footer-link{cursor:pointer;color:#ff9800;text-decoration:underline}
+  footer{background:#000;color:#fff;text-align:center;padding:20px;margin-top:20px}
+  @media(max-width:768px){.hero{flex-direction:column}.hero img{width:100%}.grid2,.contact-box{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo" onclick="showPage('home')">TASTY<span> BITES.</span></div>
+    <button class="cart-btn" onclick="alert('🛒 Your Cart is Empty! Add some tasty food first.')">🛒 Cart (0)</button>
+  </div>
+</header>
+
+<!-- SAB BUTTONS CLICKABLE -->
+<div class="menu">
+  <button id="btn-home" class="active" onclick="showPage('home')">🏠 HOME</button>
+  <button id="btn-menu" onclick="showPage('menu')">🍽️ FULL MENU</button>
+  <button id="btn-veg" onclick="showPage('veg')">🥦 VEG</button>
+  <button id="btn-nonveg" onclick="showPage('nonveg')">🍗 NON-VEG</button>
+  <button id="btn-contact" onclick="showPage('contact')">📞 CONTACT</button>
+</div>
+
+<!-- HOME PAGE - SAB CLICKABLE -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div>
+      <h1 onclick="showPage('menu')">Delicious Food<br><span>Delivered</span><br>In 30 Mins!</h1>
+      <p>Fresh, Hot & Tasty Food. Veg, Non-Veg, Pizza, Burger, Biryani & More.</p>
+      <button class="btn" onclick="showPage('menu')">🍽️ View Full Menu →</button>
+      <button class="btn" style="background:#ff5722" onclick="showPage('veg')">🥦 Order Veg</button>
+      <button class="btn" style="background:#d32f2f" onclick="showPage('nonveg')">🍗 Order Non-Veg</button>
+      <button class="btn" style="background:green" onclick="showPage('contact')">📞 Order Now</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" onclick="showPage('menu')">
+  </div>
+
+  <h2 onclick="showPage('menu')">Choose Your Taste 👇</h2>
+  <p class="sub">Kisi bhi box par click karo - page khul jayega</p>
+
+  <div class="grid2">
+    <div class="box" style="background:#e8f5e9" onclick="showPage('veg')">
+      <h1 style="font-size:50px">🥦</h1><h3>VEG SPECIAL</h3><p>Paneer, Pizza, Burger, Pasta, Chinese</p><br>
+      <button class="btn" style="background:green" onclick="event.stopPropagation();showPage('veg')">View Veg Menu →</button>
+    </div>
+    <div class="box" style="background:#ffebee" onclick="showPage('nonveg')">
+      <h1 style="font-size:50px">🍗</h1><h3>NON-VEG SPECIAL</h3><p>Chicken Biryani, Tandoori, Butter Chicken</p><br>
+      <button class="btn" style="background:#d32f2f" onclick="event.stopPropagation();showPage('nonveg')">View Non-Veg Menu →</button>
+    </div>
+  </div>
+
+  <div class="banner" onclick="showPage('menu')"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80"><div><h3>🔥 FLAT 50% OFF - Code: TASTY50</h3><p>Click to Order Now →</p></div></div>
+  <center><button class="btn" onclick="showPage('contact')">📞 Contact Us For Order</button></center>
+</div>
+
+<!-- FULL MENU - SAB CARD CLICKABLE -->
+<div id="menu" class="page">
+  <h2 onclick="showPage('home')">🍽️ FULL MENU - TASTY BITES</h2>
+  <p class="sub">Kisi bhi food par click karo</p>
+  <div class="products">
+    <div class="card" onclick="alert('Margherita Pizza - ₹199\nClick Add to Cart to Order')"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80"><h3>Margherita Pizza</h3><p class="veg">● VEG | ⭐ 4.8</p><div class="price">₹199 <s>₹399</s></div><button onclick="event.stopPropagation();alert('Pizza Added to Cart!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Chicken Biryani - ₹249')"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=600&q=80"><h3>Chicken Biryani</h3><p class="nonveg">● NON-VEG | ⭐ 4.9</p><div class="price">₹249 <s>₹499</s></div><button onclick="event.stopPropagation();alert('Biryani Added!')">Add to Cart</button></div>
+    <div class="card" onclick="showPage('veg')"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"><h3>Veg Burger</h3><p class="veg">● VEG | ⭐ 4.7</p><div class="price">₹99 <s>₹199</s></div><button onclick="event.stopPropagation();showPage('veg')">View Veg →</button></div>
+    <div class="card" onclick="showPage('nonveg')"><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80"><h3>Butter Chicken + Naan</h3><p class="nonveg">● NON-VEG | ⭐ 4.9</p><div class="price">₹299 <s>₹599</s></div><button onclick="event.stopPropagation();showPage('nonveg')">View Non-Veg →</button></div>
+  </div>
+  <br><center>
+    <button class="btn" style="background:green" onclick="showPage('veg')">🥦 Go To Veg</button>
+    <button class="btn" style="background:#d32f2f" onclick="showPage('nonveg')">🍗 Go To Non-Veg</button>
+    <button class="btn" onclick="showPage('home')">🏠 Go To Home</button>
+  </center>
+</div>
+
+<!-- VEG PAGE -->
+<div id="veg" class="page">
+  <div class="banner" onclick="showPage('menu')"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=80"><div><h3>🥦 VEG COLLECTION</h3><p>Click to see Full Menu →</p></div></div>
+  <h2>Veg Food - All Items</h2>
+  <p class="sub">Har card par click karo - details dikhega</p>
+  <div class="products">
+    <div class="card" onclick="alert('Margherita Pizza ₹199 - Cheese Burst')"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80"><h3>1. Margherita Pizza</h3><p class="veg">● VEG | ⭐ 4.8</p><div class="price">₹199 <s>₹399</s></div><button onclick="event.stopPropagation();alert('Pizza Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Veg Burger ₹99 - Crispy Patty')"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"><h3>2. Veg Burger</h3><p class="veg">● VEG | ⭐ 4.7</p><div class="price">₹99 <s>₹199</s></div><button onclick="event.stopPropagation();alert('Burger Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Paneer Butter Masala ₹229')"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80"><h3>3. Paneer Butter Masala</h3><p class="veg">● VEG | ⭐ 4.9</p><div class="price">₹229 <s>₹449</s></div><button onclick="event.stopPropagation();alert('Paneer Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Veg Hakka Noodles ₹149')"><img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=600&q=80"><h3>4. Veg Hakka Noodles</h3><p class="veg">● VEG | ⭐ 4.6</p><div class="price">₹149 <s>₹299</s></div><button onclick="event.stopPropagation();alert('Noodles Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Veg Pasta ₹179')"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80"><h3>5. Veg Pasta</h3><p class="veg">● VEG | ⭐ 4.8</p><div class="price">₹179 <s>₹349</s></div><button onclick="event.stopPropagation();alert('Pasta Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Masala Dosa ₹129')"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80"><h3>6. Masala Dosa</h3><p class="veg">● VEG | ⭐ 4.9</p><div class="price">₹129 <s>₹249</s></div><button onclick="event.stopPropagation();alert('Dosa Added!')">Add to Cart</button></div>
+  </div>
+  <br><center>
+    <button class="btn" style="background:#d32f2f" onclick="showPage('nonveg')">🍗 Go To Non-Veg →</button>
+    <button class="btn" onclick="showPage('home')">🏠 Home</button>
+    <button class="btn" style="background:green" onclick="showPage('contact')">📞 Order Now</button>
+  </center>
+</div>
+
+<!-- NON-VEG PAGE -->
+<div id="nonveg" class="page">
+  <div class="banner" onclick="showPage('menu')"><img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1000&q=80"><div><h3>🍗 NON-VEG COLLECTION</h3><p>Click to see Full Menu →</p></div></div>
+  <h2>Non-Veg Food - All Items</h2>
+  <p class="sub">Har card par click karo</p>
+  <div class="products">
+    <div class="card" onclick="alert('Chicken Biryani ₹249 - Dum Biryani')"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=600&q=80"><h3>1. Chicken Biryani</h3><p class="nonveg">● NON-VEG | ⭐ 4.9</p><div class="price">₹249 <s>₹499</s></div><button onclick="event.stopPropagation();alert('Biryani Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Butter Chicken ₹299')"><img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80"><h3>2. Butter Chicken + Naan</h3><p class="nonveg">● NON-VEG | ⭐ 4.9</p><div class="price">₹299 <s>₹599</s></div><button onclick="event.stopPropagation();alert('Butter Chicken Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Chicken Burger ₹149')"><img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=600&q=80"><h3>3. Chicken Burger</h3><p class="nonveg">● NON-VEG | ⭐ 4.7</p><div class="price">₹149 <s>₹299</s></div><button onclick="event.stopPropagation();alert('Burger Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Tandoori Chicken ₹279')"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80"><h3>4. Tandoori Chicken</h3><p class="nonveg">● NON-VEG | ⭐ 4.8</p><div class="price">₹279 <s>₹549</s></div><button onclick="event.stopPropagation();alert('Tandoori Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Chicken Fried Rice ₹189')"><img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80"><h3>5. Chicken Fried Rice</h3><p class="nonveg">● NON-VEG | ⭐ 4.6</p><div class="price">₹189 <s>₹379</s></div><button onclick="event.stopPropagation();alert('Fried Rice Added!')">Add to Cart</button></div>
+    <div class="card" onclick="alert('Egg Curry ₹159')"><img src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80"><h3>6. Egg Curry + Rice</h3><p class="nonveg">● NON-VEG | ⭐ 4.7</p><div class="price">₹159 <s>₹299</s></div><button onclick="event.stopPropagation();alert('Egg Curry Added!')">Add to Cart</button></div>
+  </div>
+  <br><center>
+    <button class="btn" style="background:green" onclick="showPage('veg')">🥦 Go To Veg →</button>
+    <button class="btn" onclick="showPage('home')">🏠 Home</button>
+    <button class="btn" style="background:#d32f2f" onclick="showPage('contact')">📞 Order Now</button>
+  </center>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page">
+  <h2 onclick="showPage('home')">📞 Contact Us - TASTY BITES</h2>
+  <p class="sub">Order ke liye form bharo</p>
+  <div class="contact-box">
+    <div class="contact-left">
+      <h2 style="text-align:left;margin:0">Order Karein! 👇</h2>
+      <p>Delivery, Table Booking, Bulk Order</p>
+      <div onclick="alert('Address: Linking Road, Bandra West, Mumbai')">📍 <b>Address:</b><br>Tasty Bites, Linking Road, Bandra West, Mumbai - 400050</div>
+      <div onclick="alert('Call: +91 98765 43210')">📞 <b>Call / WhatsApp:</b><br>+91 98765 43210</div>
+      <div onclick="alert('Email: order@tastybites.com')">📧 <b>Email:</b><br>order@tastybites.com</div>
+      <div>⏰ <b>Timing:</b><br>Mon - Sun | 11 AM - 11 PM</div>
+      <br>
+      <button class="btn" style="background:#fff;color:#ff5722" onclick="showPage('home')">🏠 Back To Home</button>
+      <button class="btn" style="background:#111" onclick="showPage('menu')">🍽️ View Menu</button>
+    </div>
+    <form class="contact-form" onsubmit="alert('Thank You! Order Received. We will call you!');return false;">
+      <h3>Order / Book Table 🍽️</h3>
+      <div class="row2"><input type="text" placeholder="Full Name *" required><input type="tel" placeholder="Phone Number *" required></div>
+      <div class="row2"><input type="email" placeholder="Email Address" required><input type="text" placeholder="Pin Code *" maxlength="6" required></div>
+      <input type="text" placeholder="Delivery Address / Area *" required>
+      <select required><option value="">Select Reason...</option><option>Food Order</option><option>Table Booking</option><option>Bulk / Party Order</option><option>Track Order</option><option>Feedback</option><option>Other</option></select>
+      <textarea rows="3" placeholder="Kya order karna hai? Likho... e.g. 2 Chicken Biryani, 1 Pizza"></textarea>
+      <button>Place Order / Send Message →</button>
+    </form>
+  </div>
+  <br><center>
+    <button class="btn" onclick="showPage('home')">🏠 Home</button>
+    <button class="btn" style="background:green" onclick="showPage('veg')">🥦 Veg</button>
+    <button class="btn" style="background:#d32f2f" onclick="showPage('nonveg')">🍗 Non-Veg</button>
+  </center>
+</div>
+
+<footer onclick="showPage('home')">
+  <h3>TASTY BITES</h3>
+  <p><span class="footer-link" onclick="event.stopPropagation();showPage('home')">Home</span> | <span class="footer-link" onclick="event.stopPropagation();showPage('menu')">Menu</span> | <span class="footer-link" onclick="event.stopPropagation();showPage('veg')">Veg</span> | <span class="footer-link" onclick="event.stopPropagation();showPage('nonveg')">Non-Veg</span> | <span class="footer-link" onclick="event.stopPropagation();showPage('contact')">Contact</span></p>
+  <p>© 2026 TASTY BITES. All Rights Reserved.</p>
+  <p>Click Anywhere To Go Home ↑</p>
+</footer>
+
+<script>
+function showPage(pageId){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btn-'+pageId).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
